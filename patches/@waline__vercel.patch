@@ -28,7 +28,7 @@ index 32acd05..e1504e7 100644
      context: {
        get serverURL() {
 diff --git a/src/extend/think.js b/src/extend/think.js
-index 2fcdff7..1d1da89 100644
+index 1de3b1e..7542482 100644
 --- a/src/extend/think.js
 +++ b/src/extend/think.js
 @@ -1,92 +1,7 @@
@@ -124,7 +124,7 @@ index 2fcdff7..1d1da89 100644
  const OS_VERSION_MAP = {
    Windows: {
      'NT 11.0': '11',
-@@ -149,27 +64,6 @@ module.exports = {
+@@ -151,27 +66,6 @@ module.exports = {
        }
      });
    },
@@ -226,7 +226,7 @@ index 5858fe8..31b765d 100644
    }
  };
 diff --git a/src/service/core.js b/src/service/core.js
-index 404c8b7..9b0a187 100644
+index dc28521..639fb11 100644
 --- a/src/service/core.js
 +++ b/src/service/core.js
 @@ -73,7 +73,6 @@ module.exports = class extends think.Service {
@@ -238,7 +238,7 @@ index 404c8b7..9b0a187 100644
          captcha: {
            verify: async (input, ctx) => {
 diff --git a/src/service/markdown/index.js b/src/service/markdown/index.js
-index 9f5d19e..c168611 100644
+index ffca6eb..c168611 100644
 --- a/src/service/markdown/index.js
 +++ b/src/service/markdown/index.js
 @@ -26,7 +26,7 @@ const getMarkdownParser = async (markdown = {}) => {
@@ -250,30 +250,28 @@ index 9f5d19e..c168611 100644
  
    // parse emoji
    if (emoji !== false) {
-@@ -59,10 +59,7 @@ const getMarkdownParser = async (markdown = {}) => {
+@@ -59,8 +59,7 @@ const getMarkdownParser = async (markdown = {}) => {
        output: 'mathml',
      });
    } else if (tex !== false) {
--    const { createMathjaxInstance, mathjax: mathjaxPlugin } =
--      await import('@mdit/plugin-mathjax/sync');
--    const mathjaxInstance = createMathjaxInstance({ output: 'svg', mathjax });
--    markdownIt.use(mathjaxPlugin, mathjaxInstance);
+-    const { mathjax: mathjaxPlugin } = await import('@mdit/plugin-mathjax');
+-    markdownIt.use(mathjaxPlugin, { output: 'svg', mathjax });
 +    throw new Error(`tex plugin "${tex}" is not supported`);
    }
  
    return (content) => sanitize(markdownIt.render(content));
 diff --git a/src/service/storage/cloudbase.js b/src/service/storage/cloudbase.js
 deleted file mode 100644
-index 45da831..0000000
+index e96b286..0000000
 diff --git a/src/service/storage/leancloud.js b/src/service/storage/leancloud.js
 deleted file mode 100644
-index 9270098..0000000
+index bf0ec55..0000000
 diff --git a/src/service/storage/mongodb.js b/src/service/storage/mongodb.js
 deleted file mode 100644
-index 55360d3..0000000
+index e0b5168..0000000
 diff --git a/src/service/storage/postgresql.js b/src/service/storage/postgresql.js
 deleted file mode 100644
-index 5af78b8..0000000
+index 283235f..0000000
 diff --git a/src/service/storage/tidb.js b/src/service/storage/tidb.js
 deleted file mode 100644
 index 24444ae..0000000
