@@ -13,17 +13,18 @@ const instance = new Application({
   env: 'production',
 });
 
-instance.run();
-
 let config = {};
 
 try {
   const { default: conf } = await import('./config.js');
   config = conf;
 } catch (e) {
+  if (process.env.POW_SECRET) throw e;
   console.error(e);
-  // do nothing
 }
+
+// Finish loading plugins before workers can accept anonymous submissions.
+instance.run();
 for (const k in config) {
   think.config(k, config[k]);
 }

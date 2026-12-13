@@ -7,6 +7,7 @@
     "@waline/vercel": "^1.43.9",
     "thinkjs": "4.0.0",
     "waline-plugin-class-it-up": "workspace:*",
+    "waline-plugin-pow": "workspace:*",
     "waline-plugin-uid": "workspace:*"
   },
   "scripts": {

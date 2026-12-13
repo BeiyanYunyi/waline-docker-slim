@@ -152,6 +152,19 @@ index 1de3b1e..7542482 100644
    uaParser(uaText) {
      const ua = parser(uaText);
  
+diff --git a/src/middleware/fetch-oauth-service.js b/src/middleware/fetch-oauth-service.js
+--- a/src/middleware/fetch-oauth-service.js
++++ b/src/middleware/fetch-oauth-service.js
+@@ -1,4 +1,9 @@
+ module.exports = () => async (ctx, next) => {
++  // Issuing a local PoW challenge needs no OAuth providers.
++  if (process.env.POW_SECRET && ctx.method === 'GET' && ctx.path === '/api/pow') {
++    ctx.state.oauthServices = [];
++    return next();
++  }
+   const { oauthUrl } = think.config();
+   const oauthResp = await fetch(oauthUrl, {
+     method: 'GET',
 diff --git a/src/service/akismet.js b/src/service/akismet.js
 index 5858fe8..31b765d 100644
 --- a/src/service/akismet.js
