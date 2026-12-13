@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import test from 'node:test';
 import pluginPow from '../src/index.ts';
 
-const env = { POW_SECRET: 'test', POW_MAX: '16' };
+const env = { POW_ENABLED: 'true', POW_MAX: '16' };
 
 function fixture() {
   const { middlewares } = pluginPow(env);
@@ -84,10 +84,20 @@ test('only consumes an authentic solution once, even with concurrent submissions
   assert.equal(results.filter((r) => r.status === 403).length, 1);
 });
 
+test('a new plugin instance rejects unexpired proofs from the previous instance', async () => {
+  const first = fixture();
+  const proof = await solve(first);
+  const second = fixture();
+  assert.equal((await second('post', proof)).status, 403);
+  assert.ok((await first('post', proof)).passed);
+  assert.ok((await second('post', await solve(second))).passed);
+});
+
 test('expires even an unused solution', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
   const request = fixture();
   const proof = await solve(request);
+  assert.equal(proof.expires, Math.floor(Date.now() / 1000) + 120);
   t.mock.timers.tick(120000);
   assert.equal((await request('post', proof)).status, 403);
 });
@@ -100,8 +110,10 @@ test('allows authenticated creation and unrelated actions', async () => {
   assert.ok((await request('post', undefined, {}, '/api/pow')).passed);
 });
 
-test('disabled without a secret and rejects invalid settings', () => {
+test('requires explicit opt-in and rejects invalid settings', () => {
   assert.deepEqual(pluginPow({}), {});
+  assert.deepEqual(pluginPow({ POW_ENABLED: 'false' }), {});
+  assert.deepEqual(pluginPow({ POW_ENABLED: '1' }), {});
   assert.throws(() => pluginPow({ ...env, POW_MAX: '4097' }));
   assert.throws(() => pluginPow({ ...env, POW_TTL: '0' }));
 });

@@ -35,8 +35,7 @@ const capacity = 10000;
 export default function pluginPow(
   env: Record<string, string | undefined> = process.env,
 ): { middlewares?: [PowMiddleware] } {
-  const secret = env.POW_SECRET;
-  if (!secret) return {};
+  if (env.POW_ENABLED !== 'true') return {};
   const max = Number(env.POW_MAX ?? 256);
   const ttl = Number(env.POW_TTL ?? 120);
   if (!Number.isInteger(max) || max < 1 || max > 4096)
@@ -44,6 +43,8 @@ export default function pluginPow(
   if (!Number.isInteger(ttl) || ttl < 1 || ttl > 86400)
     throw new Error('POW_TTL must be an integer from 1 to 86400');
 
+  // Rotate the signing key whenever the replay cache is recreated.
+  const secret = randomBytes(32);
   const used = new Map<string, number>();
   const now = () => Math.floor(Date.now() / 1000);
   const sign = (salt: string, answer: number, expires: number) =>

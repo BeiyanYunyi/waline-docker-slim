@@ -19,7 +19,7 @@ try {
   const { default: conf } = await import('./config.js');
   config = conf;
 } catch (e) {
-  if (process.env.POW_SECRET) throw e;
+  if (process.env.POW_ENABLED === 'true') throw e;
   console.error(e);
 }
 

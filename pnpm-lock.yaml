@@ -207,7 +207,7 @@ overrides:
   abab: npm:@nolyfill/abab@^1
 
 patchedDependencies:
-  '@waline/vercel@1.43.9': 84a831af4091155c32bb85bea419f84dfec3064902d83ed8454e7fb6fc971c3c
+  '@waline/vercel@1.43.9': d3436b674b60162a6bfd5bb5a55a9327087460e045941838ec3fb9c616ac56d2
 
 importers:
 
@@ -218,7 +218,7 @@ importers:
         version: 1.0.0
       '@waline/vercel':
         specifier: ^1.43.9
-        version: 1.43.9(patch_hash=84a831af4091155c32bb85bea419f84dfec3064902d83ed8454e7fb6fc971c3c)(supports-color@7.2.0)
+        version: 1.43.9(patch_hash=d3436b674b60162a6bfd5bb5a55a9327087460e045941838ec3fb9c616ac56d2)(supports-color@7.2.0)
       thinkjs:
         specifier: 4.0.0
         version: 4.0.0(supports-color@7.2.0)
@@ -2669,7 +2669,7 @@ snapshots:
 
   '@waline-plugins/privacy@1.0.0': {}
 
-  '@waline/vercel@1.43.9(patch_hash=84a831af4091155c32bb85bea419f84dfec3064902d83ed8454e7fb6fc971c3c)(supports-color@7.2.0)':
+  '@waline/vercel@1.43.9(patch_hash=d3436b674b60162a6bfd5bb5a55a9327087460e045941838ec3fb9c616ac56d2)(supports-color@7.2.0)':
     dependencies:
       '@koa/cors': 5.0.0
       '@mdit/plugin-emoji': 1.3.0(markdown-it@15.0.3)
