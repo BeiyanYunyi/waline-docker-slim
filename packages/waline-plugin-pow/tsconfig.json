@@ -4,7 +4,7 @@
     "module": "preserve",
     "moduleDetection": "force",
     "allowImportingTsExtensions": true,
-    "types": ["node"],
+    "types": ["node", "thinkjs"],
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
     "strict": true,

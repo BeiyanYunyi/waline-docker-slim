@@ -1,9 +1,14 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import pluginPow from '../src/index.ts';
 
 const env = { POW_ENABLED: 'true', POW_MAX: '16' };
+const logError = mock.fn<(message: string) => void>();
+Object.defineProperty(globalThis, 'think', {
+  configurable: true,
+  value: { logger: { error: logError } },
+});
 
 function fixture() {
   const { middlewares } = pluginPow(env);
@@ -68,14 +73,20 @@ test('only consumes an authentic solution once, even with concurrent submissions
   const proof = await solve(request);
   for (const invalid of [
     undefined,
+    null,
     {},
     { ...proof, answer: (proof.answer + 1) % 16 },
     { ...proof, answer: String(proof.answer) },
     { ...proof, expires: proof.expires - 1 },
     { ...proof, signature: 'x'.repeat(43) },
     { ...proof, salt: ['bad'] },
-  ])
+  ]) {
+    const callIndex = logError.mock.callCount();
     assert.equal((await request('post', invalid)).status, 403);
+    assert.deepEqual(logError.mock.calls[callIndex]?.arguments, [
+      invalid === undefined ? 'Missing PoW' : 'Invalid or expired PoW',
+    ]);
+  }
   const results = await Promise.all([
     request('post', proof),
     request('post', proof),

@@ -118,9 +118,13 @@ export default function pluginPow(
         if (ctx.controller !== 'comment' || ctx.action !== 'post')
           return next();
         const input = ctx.post();
-        if (!ctx.state.userInfo?.objectId && !consume(input.pow)) {
+        const proof = input.pow;
+        if (!ctx.state.userInfo?.objectId && !consume(proof)) {
           ctx.status = 403;
           ctx.body = { errno: 403, errmsg: 'Invalid or expired PoW' };
+          think.logger.error(
+            proof === undefined ? 'Missing PoW' : 'Invalid or expired PoW',
+          );
           return;
         }
         delete input.pow;
