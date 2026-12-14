@@ -25,7 +25,7 @@ This lightweight check deters generic submission scripts. Keep rate limits and s
 
 ## Usage
 
-Download the `compose.yaml` file, create a `data` folder beside it. Then create a `banned-uids.json` file inside the `data` folder with content `[]`. Don't forget to download [waline's SQLite db file](https://github.com/walinejs/waline/blob/main/assets/waline.sqlite) and put it in the `data` folder.
+Download the `compose.yaml` file and create a `data` folder beside it. Download [Waline's SQLite database file](https://github.com/walinejs/waline/blob/main/assets/waline.sqlite) and put it in the `data` folder.
 
 If you are not me, you will not need my anti-stalker API (as it's highly fine-tuned for [filtering out Wang Kuangyi's content](https://stblog.penclub.club/posts/FilterStalking/)). So you should remove the `CLASS_IT_UP_API` environment variable in the `compose.yaml` file.
 
