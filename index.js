@@ -19,11 +19,9 @@ try {
   const { default: conf } = await import('./config.js');
   config = conf;
 } catch (e) {
-  if (process.env.POW_ENABLED === 'true') throw e;
   console.error(e);
 }
 
-// Finish loading plugins before workers can accept anonymous submissions.
 instance.run();
 for (const k in config) {
   think.config(k, config[k]);

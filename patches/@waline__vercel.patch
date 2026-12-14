@@ -158,7 +158,7 @@ diff --git a/src/middleware/fetch-oauth-service.js b/src/middleware/fetch-oauth-
 @@ -1,4 +1,9 @@
  module.exports = () => async (ctx, next) => {
 +  // Issuing a local PoW challenge needs no OAuth providers.
-+  if (process.env.POW_ENABLED === 'true' && ctx.method === 'GET' && ctx.path === '/api/pow') {
++  if (ctx.method === 'GET' && ctx.path === '/api/pow') {
 +    ctx.state.oauthServices = [];
 +    return next();
 +  }
@@ -242,12 +242,13 @@ diff --git a/src/service/core.js b/src/service/core.js
 index dc28521..639fb11 100644
 --- a/src/service/core.js
 +++ b/src/service/core.js
-@@ -73,7 +73,6 @@ module.exports = class extends think.Service {
+@@ -73,8 +73,7 @@ module.exports = class extends think.Service {
                link: value.link ?? value.url,
              }),
          },
 -        region: { lookup: (ip, depth) => think.ip2region(ip, { depth }) },
          userAgent: { parse: (value) => parser(value) },
+         pow: createPow(process.env),
          captcha: {
            verify: async (input, ctx) => {
 diff --git a/src/service/markdown/index.js b/src/service/markdown/index.js
@@ -275,7 +276,7 @@ index ffca6eb..c168611 100644
    return (content) => sanitize(markdownIt.render(content));
 diff --git a/src/service/storage/cloudbase.js b/src/service/storage/cloudbase.js
 deleted file mode 100644
-index e96b286..0000000
+index ec0e7c9..0000000
 diff --git a/src/service/storage/leancloud.js b/src/service/storage/leancloud.js
 deleted file mode 100644
 index bf0ec55..0000000

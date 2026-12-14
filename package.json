@@ -4,10 +4,9 @@
   "type": "module",
   "dependencies": {
     "@waline-plugins/privacy": "^1.0.0",
-    "@waline/vercel": "^1.43.9",
+    "@waline/vercel": "^1.44.0",
     "thinkjs": "4.0.0",
-    "waline-plugin-class-it-up": "workspace:*",
-    "waline-plugin-pow": "workspace:*"
+    "waline-plugin-class-it-up": "workspace:*"
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env index.js",

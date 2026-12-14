@@ -12,7 +12,9 @@ The optimization is highly opinionated, and it may not suit all use cases. If yo
 
 ## Optional proof of work for anonymous comments
 
-Set `POW_ENABLED=true` on the server and enable `pow: true` in Sodesu on HTTPS or localhost. The plugin is disabled by default. All anonymous clients must support this protocol once enabled. Authenticated users skip it.
+Waline 1.44.0 includes proof of work. Set `POW_SECRET` to a random server-only secret and enable `pow: true` in Sodesu on HTTPS or localhost. All anonymous clients must support this protocol once enabled. Authenticated users skip it.
+
+When upgrading from the local plugin, replace `POW_ENABLED=true` with `POW_SECRET` in your server environment. The old flag alone leaves verification disabled. You can generate a secret with `openssl rand -hex 32`.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
@@ -21,7 +23,7 @@ Set `POW_ENABLED=true` on the server and enable `pow: true` in Sodesu on HTTPS o
 
 The client fetches `GET /api/pow` and sends the solution in the `pow` field of the comment POST. Keep other CAPTCHA secrets unset if PoW should be the only check. Removing a global CAPTCHA secret also affects other Waline endpoints that use it.
 
-This lightweight check deters generic submission scripts. Keep rate limits and spam filtering enabled. Each plugin instance generates a fresh 256-bit HMAC key at startup and remembers up to 10,000 consumed challenges in memory until expiry. Restarting invalidates all outstanding challenges. Use a single worker and replica so the same instance issues and verifies each challenge.
+Keep rate limits and spam filtering enabled. Waline tracks consumed challenges in memory per process. Use one worker and replica for replay protection. A restart clears this history, so unexpired proofs can be reused if the secret stays the same.
 
 ## Usage
 
