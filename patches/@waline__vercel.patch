@@ -1,5 +1,5 @@
 diff --git a/src/config/adapter.js b/src/config/adapter.js
-index 72d1ff6..d56ca16 100644
+index 23a2494..e7f4222 100644
 --- a/src/config/adapter.js
 +++ b/src/config/adapter.js
 @@ -6,7 +6,7 @@ const Postgresql = require('think-model-postgresql');

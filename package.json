@@ -4,7 +4,7 @@
   "type": "module",
   "dependencies": {
     "@waline-plugins/privacy": "^1.0.0",
-    "@waline/vercel": "^1.44.0",
+    "@waline/vercel": "^1.44.1",
     "thinkjs": "4.0.0",
     "waline-plugin-class-it-up": "workspace:*"
   },
@@ -19,5 +19,5 @@
     "@biomejs/biome": "^2.5.15",
     "@types/node": "^26.6.5"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.30.1"
 }
